@@ -1,0 +1,7 @@
+Issue Key,Summary,Priority,Assignee,Assignee Email,Current Status,Tracking Status,Time in Status (Min),SLA Limit (Min),SLA Owner,SLA Breached,Active Breach Summary,Status Flow,Time per Status (Min),Due Date,Revised Due Date,Effective Due Date,Total Flow (Min),Status Entered At,Created,Last Updated,Last Checked,Timezone
+(GUIDE-1),READ ME — Sheet1 is auto-updated by the workflow. Do not edit ticket rows manually.,,,,,,,,,,,,,,,,,,,,
+(GUIDE-2),Issue Key + Summary identify each ticket. Status Flow shows the journey with minutes per step.,,,,,,,,,,,,,,,,,,,,
+(GUIDE-3),"Example flow: 1. RCA Discovery · 66 min · limit 45 min · BREACH · NOW  →  2. In Progress · 10 min · NOW",,,,,,,,,,,,,,,,,,,,
+(GUIDE-4),Active Breach Summary = current ongoing breach only (one line). Empty means no active breach right now.,,,,,,,,,,,,,,,,,,,,
+(GUIDE-5),Tracking Status: Active = monitored + emails | Closed = reached final/done status | Deleted = removed from Jira. Historical data is kept for all.,,,,,,,,,,,,,,,,,,,,
+(GUIDE-6),All durations are in minutes. Last Checked = when the workflow last processed this ticket.,,,,,,,,,,,,,,,,,,,,

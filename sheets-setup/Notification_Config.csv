@@ -1,0 +1,14 @@
+Key,Value,Description
+TAB GUIDE,,Edit the Value column below. Changes apply on the next workflow run (every ~2 min). Do not rename the Key column.
+,,
+default_emails,"tejasjagdale00@gmail.com, tejas.jagdale@assetcues.com","WHO gets SLA emails. Comma-separated addresses. The ticket assignee is added automatically if they have an email."
+realert_minutes,240,"DEPRECATED — use Status_Escalation tab. Breach + L2/L3 tiers replace repeat reminders."
+jira_project,DEMO,"WHICH Jira project to monitor. Must match project key exactly (e.g. DEMO, V6-SUPPORT)."
+jira_updated_days,14,"HOW FAR BACK to look for tickets. Only tickets updated in the last N days are fetched."
+timezone,Asia/Kolkata,"TIMEZONE for all displayed times in emails and Sheet1. Use Asia/Kolkata for IST."
+revised_due_date_field,Revised due date,"Jira field name for revised due date. Use display name or customfield_XXXXX if auto-detect fails."
+email_theme,light,"EMAIL appearance: light or dark. No redeploy needed — applies on next run (~2 min)."
+email_video_url,https://d1pj1zqgt7za9d.cloudfront.net/wp-content/uploads/2025/12/22154534/AC-Logo-element-video_1_1_1.webm,"Original WebM (link target when GIF is tapped). Email clients cannot autoplay video."
+email_logo_gif_url,https://files.catbox.moe/nqnlnl.gif,"Transparent animated GIF for email footer (Gmail-safe). Local copy: workflow-code/assets/ac-logo-anim-transparent.gif"
+email_logo_url,https://raw.githubusercontent.com/aniketv31/Logo-New/main/AssetCues-Logo.png,"Static logo (header + footer). PNG with transparent background — works on light and dark themes."
+email_video_poster_url,,"Optional override for static logo. Leave blank to use email_logo_url."

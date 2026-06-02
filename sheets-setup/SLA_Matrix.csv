@@ -1,0 +1,32 @@
+Description,Status,Highest,High,Medium,Owner Team,SLA Type,Main Branch,Path Final
+TAB GUIDE: SLA rules for each Jira status. Edit rows below and save — the workflow reads this tab every run. Do not rename column headers. Use exact Jira status names.,,,,,,,,
+COLUMN GUIDE: Leave Description empty on data rows,Exact Jira status name,"Max time if priority = Highest (e.g. 45 Min, 1 Hrs, 20 Min)","Max time if priority = High","Max time if priority = Medium","Team for alerts: QA, Tech, Product, or Support","duration = minute limit in status | duedate = use ticket due date | terminal = done, no SLA | none = no limit",Optional — for future path logic,Optional — path final reference
+,RCA Discovery,45 Min,45 Min,1 Hrs,QA,duration,RCA Discovery,Migrated to Prod
+,Bug (Tech RCA),45 Min,45 Min,6 Hrs,Tech,duration,HotFix Route,Backend Changes Ticket Created/Attached
+,Triaged,20 Min,20 Min,1 Hrs,Product,duration,HotFix Route,No Action Required
+,Sprint ticket available/created,Due Date,Due Date,Due Date,QA/Tech,duedate,HotFix Route,UAT Done with Customer
+,Fastrack ticket available/created,Due Date,Due Date,Due Date,QA/Tech,duedate,HotFix Route,
+,HotFix Route,Due Date,Due Date,Due Date,QA/Tech,duedate,HotFix Route,
+,Config Changes,20 Min,20 Min,1 Hrs,Product,duration,HotFix Route,
+,Approved by CSM/Product,20 Min,20 Min,1 Hrs,Product,duration,HotFix Route,
+,Changes Completed,10 Min,10 Min,30 Min,QA,duration,HotFix Route,
+,Backend Changes Required,15 Min,15 Min,30 Min,QA,duration,HotFix Route,
+,Report,—,—,—,Support,none,RCA Discovery,RCA Discovery
+,Sub-status: SLA follows ticket due date,Triage Required with Tech,Due Date,Due Date,Due Date,Tech,duedate,RCA Discovery,
+,Sub-status: SLA follows ticket due date,In Progress,Due Date,Due Date,Due Date,Tech,duedate,HotFix Route,
+,Sub-status: SLA follows ticket due date,QA Failed,Due Date,Due Date,Due Date,Tech,duedate,HotFix Route,
+,Sub-status: SLA follows ticket due date,Ready for Unit Test (HF),Due Date,Due Date,Due Date,Tech,duedate,HotFix Route,
+,Sub-status: SLA follows ticket due date,Ready for Unit Test (PP),Due Date,Due Date,Due Date,Tech,duedate,HotFix Route,
+,Sub-status: SLA follows ticket due date,Ready for Unit Test (Prod),Due Date,Due Date,Due Date,Tech,duedate,HotFix Route,
+,Sub-status: SLA follows ticket due date,Ready for QA (HF),Due Date,Due Date,Due Date,QA,duedate,HotFix Route,
+,Sub-status: SLA follows ticket due date,Ready for QA (PP),Due Date,Due Date,Due Date,QA,duedate,HotFix Route,
+,Sub-status: SLA follows ticket due date,Ready for QA (Prod),Due Date,Due Date,Due Date,QA,duedate,HotFix Route,
+,Sub-status: SLA follows ticket due date,Triage Required with Product,Due Date,Due Date,Due Date,Product,duedate,RCA Discovery,
+,Sub-status: SLA follows ticket due date,UAT Done with Customer,Due Date,Due Date,Due Date,Support,duedate,HotFix Route,UAT Done with Customer
+,Terminal: no SLA — also add to Final_Statuses,QA Done (HF),,,,Tech,terminal,HotFix Route,
+,Terminal: no SLA,QA Done (PP),,,,Tech,terminal,HotFix Route,
+,Terminal: no SLA,QA Done (Prod),,,,Tech,terminal,HotFix Route,
+,Terminal: no SLA,Clone Ticket Created,,,,Tech,terminal,HotFix Route,
+,Terminal: no SLA,Backend Changes Ticket Created/Attached,,,,Support,terminal,HotFix Route,
+,Terminal: no SLA,No Action Required,,,,Support,terminal,HotFix Route,
+,Terminal: no SLA,Migrated to Prod,,,,Support,terminal,RCA Discovery,

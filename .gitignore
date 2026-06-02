@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node (if added later)
+node_modules/
+npm-debug.log*
+
+# Cursor / local tooling
+.cursor/
+
+# Large or generated debug dumps
+workflow-code/mcp-tools-list.txt

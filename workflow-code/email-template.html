@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- Reference only. Runtime emails are built by build-email-html.js using email_theme from Notification_Config sheet. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>SLA Alert — {{ $json.issueKey }}</title>
+<style>
+  :root { color-scheme: light only; supported-color-schemes: light; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes barGrow {
+    from { width: 0; }
+    to { width: {{ $json.breachSlaLimitMin ? Math.min(100, Math.round(($json.breachDurationMin / $json.breachSlaLimitMin) * 100)) : 100 }}%; }
+  }
+  .animate-card { animation: fadeUp 0.5s ease-out both; }
+  .animate-bar { animation: barGrow 1s ease-out both; }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-card, .animate-bar { animation: none !important; }
+  }
+</style>
+</head>
+<body bgcolor="#eef2f6" style="margin:0;padding:0;background-color:#eef2f6 !important;font-family:'Segoe UI',Roboto,Arial,Helvetica,sans-serif;color:#1a1a2e !important;-webkit-font-smoothing:antialiased;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#eef2f6" style="background-color:#eef2f6 !important;padding:32px 16px;">
+<tr>
+<td align="center" bgcolor="#eef2f6" style="background-color:#eef2f6 !important;">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" class="animate-card" style="max-width:600px;width:100%;background-color:#ffffff !important;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(15,23,42,0.08);">
+
+<!-- Header with logo -->
+<tr>
+<td style="padding:24px 28px 20px 28px;background-color:#ffffff;border-bottom:1px solid #eef2f6;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td align="left" valign="middle">
+<img src="https://raw.githubusercontent.com/aniketv31/Logo-New/main/AssetCues-Logo.png" alt="AssetCues" width="168" height="42" style="display:block;max-width:168px;height:auto;border:0;outline:none;background:transparent;" />
+</td>
+<td align="right" valign="middle">
+<span style="display:inline-block;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;{{ $json.alertType === 'RE-ALERT' ? 'background-color:#fef7e0;color:#b45309;border:1px solid #fcd34d;' : 'background-color:#fef2f2;color:#dc2626;border:1px solid #fecaca;' }}">{{ $json.alertType === 'RE-ALERT' ? 'RE-ALERT #' + $json.alertCount : 'SLA Breach' }}</span>
+</td>
+</tr>
+</table>
+<div style="margin-top:18px;height:4px;border-radius:4px;background:linear-gradient(90deg,#f97316 0%,#c026d3 45%,#2563eb 100%);"></div>
+</td>
+</tr>
+
+{{ $json.alertType === 'RE-ALERT' ? '<tr><td style="padding:12px 28px;background-color:#fffbeb;border-bottom:1px solid #fde68a;font-size:13px;color:#78716c;line-height:1.6;">This is a <strong style="color:#92400e;">repeat reminder</strong>. First alerted: <strong style="color:#1a1a2e;">' + ($json.firstAlertedAt || 'N/A') + '</strong>. Breach is still active.</td></tr>' : '' }}
+
+<!-- Ticket -->
+<tr>
+<td style="padding:28px 28px 12px 28px;">
+<div style="font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Jira Ticket</div>
+<div style="font-size:28px;font-weight:700;color:#0f172a;line-height:1.2;margin-bottom:6px;">{{ $json.issueKey }}</div>
+<div style="font-size:16px;color:#475569;line-height:1.5;">{{ $json.summary }}</div>
+</td>
+</tr>
+
+<!-- Breach callout -->
+<tr>
+<td style="padding:8px 28px 24px 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fef2f2;border:1px solid #fecaca;border-radius:10px;border-left:4px solid #dc2626;">
+<tr>
+<td style="padding:18px 20px;">
+<div style="font-size:11px;font-weight:700;color:#dc2626;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">Breach Details</div>
+<div style="font-size:15px;color:#1e293b;line-height:1.6;font-weight:500;">{{ $json.breachReason }}</div>
+<div style="font-size:12px;color:#64748b;margin-top:8px;">Type: {{ $json.activeBreach.breachType }} &nbsp;|&nbsp; Status: {{ $json.breachStatus }}</div>
+<div style="margin-top:14px;background-color:#fee2e2;border-radius:999px;height:8px;overflow:hidden;">
+<div class="animate-bar" style="height:8px;border-radius:999px;background:linear-gradient(90deg,#ef4444,#f97316);min-width:4px;"></div>
+</div>
+<div style="font-size:12px;color:#64748b;margin-top:6px;">{{ $json.breachDurationMin }} min in status{{ $json.breachSlaLimitMin ? ' · SLA limit ' + $json.breachSlaLimitMin + ' min' : '' }}</div>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- Metrics grid -->
+<tr>
+<td style="padding:0 28px 20px 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td width="50%" style="padding:0 6px 12px 0;vertical-align:top;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+<tr><td style="padding:14px 16px;">
+<div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px;font-weight:600;">Current Status</div>
+<div style="font-size:15px;font-weight:600;color:#0f172a;">{{ $json.currentStatus }}</div>
+</td></tr></table>
+</td>
+<td width="50%" style="padding:0 0 12px 6px;vertical-align:top;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+<tr><td style="padding:14px 16px;">
+<div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;font-weight:600;">Priority</div>
+<span style="font-size:12px;font-weight:600;display:inline-block;padding:4px 12px;border-radius:16px;{{ ($json.priority || '').toLowerCase() === 'highest' ? 'background:#fef2f2;color:#dc2626;' : ($json.priority || '').toLowerCase() === 'high' ? 'background:#fffbeb;color:#b45309;' : 'background:#eff6ff;color:#2563eb;' }}">{{ $json.priority }}</span>
+</td></tr></table>
+</td>
+</tr>
+<tr>
+<td width="50%" style="padding:0 6px 12px 0;vertical-align:top;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fef2f2;border:1px solid #fecaca;border-radius:10px;">
+<tr><td style="padding:14px 16px;">
+<div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px;font-weight:600;">Time in Status</div>
+<div style="font-size:24px;font-weight:700;color:#dc2626;">{{ $json.currentStatusDurationMin }}<span style="font-size:14px;color:#64748b;font-weight:500;margin-left:3px;">min</span></div>
+</td></tr></table>
+</td>
+<td width="50%" style="padding:0 0 12px 6px;vertical-align:top;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;">
+<tr><td style="padding:14px 16px;">
+<div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px;font-weight:600;">SLA Limit</div>
+<div style="font-size:24px;font-weight:700;color:#16a34a;">{{ $json.breachSlaLimitMin !== null && $json.breachSlaLimitMin !== undefined ? $json.breachSlaLimitMin : '—' }}<span style="font-size:14px;color:#64748b;font-weight:500;margin-left:3px;">{{ $json.breachSlaLimitMin !== null && $json.breachSlaLimitMin !== undefined ? 'min' : '' }}</span></div>
+</td></tr></table>
+</td>
+</tr>
+<tr>
+<td width="50%" style="padding:0 6px 0 0;vertical-align:top;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+<tr><td style="padding:14px 16px;">
+<div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px;font-weight:600;">SLA Owner</div>
+<div style="font-size:14px;font-weight:600;color:#0f172a;">{{ $json.slaOwner || 'N/A' }}</div>
+</td></tr></table>
+</td>
+<td width="50%" style="padding:0 0 0 6px;vertical-align:top;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+<tr><td style="padding:14px 16px;">
+<div style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px;font-weight:600;">Assignee</div>
+<div style="font-size:14px;font-weight:600;color:#0f172a;">{{ $json.assignee }}</div>
+</td></tr></table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- Timeline -->
+<tr>
+<td style="padding:0 28px 20px 28px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+<tr>
+<td style="padding:16px 18px;font-size:13px;color:#475569;line-height:1.85;">
+<strong style="color:#0f172a;">Status entered:</strong> {{ $json.currentStatusEnteredAtIST }} (IST)<br>
+<strong style="color:#0f172a;">Total flow time:</strong> {{ $json.totalFlowTimeMin }} min<br>
+<strong style="color:#0f172a;">Due date:</strong> {{ $json.dueDate || 'Not set' }}<br>
+<strong style="color:#0f172a;">Revised due date:</strong> {{ $json.revisedDueDate || 'Not set' }}<br>
+<strong style="color:#0f172a;">Effective due date:</strong> {{ $json.effectiveDueDate || 'Not set' }}<br>
+<strong style="color:#0f172a;">Created:</strong> {{ $json.createdIST }} &nbsp;|&nbsp; <strong style="color:#0f172a;">Updated:</strong> {{ $json.updatedIST }}
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- Status journey table -->
+<tr>
+<td style="padding:0 28px 24px 28px;">
+<div style="font-size:14px;font-weight:600;color:#0f172a;margin-bottom:12px;">Status journey</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;font-size:12px;">
+<tr style="background-color:#f1f5f9;">
+<th align="left" style="padding:10px 12px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;">#</th>
+<th align="left" style="padding:10px 8px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;">From</th>
+<th align="left" style="padding:10px 8px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;">To</th>
+<th align="left" style="padding:10px 8px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;">Duration</th>
+<th align="left" style="padding:10px 8px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;">Limit</th>
+<th align="left" style="padding:10px 12px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;">Breach</th>
+</tr>
+{{ $json.detailedStatusFlow.map(step => {
+  const isCurrent = step.toStatus === 'CURRENT';
+  const rowBg = isCurrent ? 'background-color:#fffbeb;' : 'background-color:#ffffff;';
+  const breachStyle = step.slaBreached ? 'color:#dc2626;font-weight:600;' : 'color:#16a34a;font-weight:600;';
+  const limit = step.slaLimitMin !== null && step.slaLimitMin !== undefined ? step.slaLimitMin + ' min' : '—';
+  return '<tr style="' + rowBg + '"><td style="padding:10px 12px;border-bottom:1px solid #f1f5f9;color:#0f172a;">' + step.stepNumber + '</td><td style="padding:10px 8px;border-bottom:1px solid #f1f5f9;color:#334155;">' + step.fromStatus + '</td><td style="padding:10px 8px;border-bottom:1px solid #f1f5f9;color:#334155;">' + step.toStatus + '</td><td style="padding:10px 8px;border-bottom:1px solid #f1f5f9;color:#0f172a;font-weight:600;">' + step.durationFormatted + '</td><td style="padding:10px 8px;border-bottom:1px solid #f1f5f9;color:#64748b;">' + limit + '</td><td style="padding:10px 12px;border-bottom:1px solid #f1f5f9;' + breachStyle + '">' + (step.slaBreached ? 'Yes' : 'No') + '</td></tr>';
+}).join('') }}
+</table>
+</td>
+</tr>
+
+<!-- CTA -->
+<tr>
+<td style="padding:0 28px 28px 28px;" align="center">
+<a href="https://assetcues26.atlassian.net/browse/{{ $json.issueKey }}" style="display:inline-block;background-color:#2563eb;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 28px;border-radius:8px;box-shadow:0 2px 8px rgba(37,99,235,0.25);">Open in Jira</a>
+</td>
+</tr>
+
+<!-- Footer -->
+<tr>
+<td style="padding:16px 28px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;line-height:1.7;text-align:center;">
+© 2026 AssetCues Solutions Private Ltd. All rights reserved.<br>
+AssetCues SLA Monitor · IST timezone · Durations in minutes<br>
+Automated notification — do not reply<br>
+This email was sent automatically by Assetcues AI Team
+</td>
+</tr>
+
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

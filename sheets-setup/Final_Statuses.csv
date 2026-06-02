@@ -1,0 +1,14 @@
+Description,Status
+TAB GUIDE: Tickets in these Jira statuses are EXCLUDED from monitoring. They will not appear in Sheet1 and will not trigger emails. Add any status here when work is complete. Jira Done-category statuses are also excluded automatically.
+COLUMN GUIDE: Leave Description empty on data rows,Exact Jira status name — must match Jira spelling and punctuation
+Ticket completed QA on HotFix path,QA Done (HF)
+Ticket completed QA on PP path,QA Done (PP)
+Ticket completed QA on Prod path,QA Done (Prod)
+Clone created — stop tracking,Clone Ticket Created
+Released / migrated — stop tracking,Migrated to Prod
+Backend ticket linked — stop tracking,Backend Changes Ticket Created/Attached
+No fix needed — stop tracking,No Action Required
+UAT complete with customer — stop tracking,UAT Done with Customer
+Generic Jira closed status (if used),Closed
+Generic Jira done status (if used),Done
+Generic Jira resolved status (if used),Resolved

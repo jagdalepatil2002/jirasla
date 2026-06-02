@@ -1,0 +1,4 @@
+Alert Key,Issue Key,Breach Type,Status,Escalation Level,SLA Limit Min,Threshold Min,After Breach Min,First Alerted At IST,Last Alerted At IST,Alert Count,Alert Status
+(GUIDE-1),READ ME — AUTO-MAINTAINED by the workflow. Do not edit unless resetting alerts.,,,,,,,,,,
+(GUIDE-2),One row per ticket+status+tier (breach/L2/L3). Prevents duplicate emails.,,,,,,,,,,
+(GUIDE-3),Alert Status: active | resolved | closed | deleted,,,,,,,,,,,

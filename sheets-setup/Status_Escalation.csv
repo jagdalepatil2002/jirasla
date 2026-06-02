@@ -1,0 +1,10 @@
+Description,Status,L2 After Breach Min,L3 After Breach Min,Breach Subject Prefix,L2 Subject Prefix,L3 Subject Prefix,Breach To,Breach CC,Breach BCC,L2 To,L2 CC,L2 BCC,L3 To,L3 CC,L3 BCC
+TAB GUIDE,One row per Jira status (duration statuses only). Breach fires at SLA limit from SLA_Matrix. L2/L3 = extra minutes AFTER breach. Assignee is always added to TO. Empty Breach To uses default_emails from Notification_Config.,,,,,,,,,,,,,,
+COLUMN GUIDE,Exact Jira status name,Minutes after breach before L2 email,Minutes after breach before L3 email,Subject prefix for breach,Subject prefix for L2,Subject prefix for L3,Comma-separated TO,CC,BCC,L2 TO,CC,BCC,L3 TO,CC,BCC
+,RCA Discovery,5,10,[SLA BREACH],[ESCALATION L2],[URGENT ESCALATION L3],,,,tejas.jagdale@assetcues.com,anike.vadar@assetcues.com,,tejas.jagdale@assetcues.com,jagdalepatil19@gmail.com,
+,Bug (Tech RCA),10,20,[SLA BREACH],[ESCALATION L2],[URGENT ESCALATION L3],,,,tejas.jagdale@assetcues.com,anike.vadar@assetcues.com,,tejas.jagdale@assetcues.com,jagdalepatil19@gmail.com,
+,Triaged,10,20,[SLA BREACH],[ESCALATION L2],[URGENT ESCALATION L3],,,,tejas.jagdale@assetcues.com,anike.vadar@assetcues.com,,tejas.jagdale@assetcues.com,jagdalepatil19@gmail.com,
+,Config Changes,10,20,[SLA BREACH],[ESCALATION L2],[URGENT ESCALATION L3],,,,tejas.jagdale@assetcues.com,anike.vadar@assetcues.com,,tejas.jagdale@assetcues.com,jagdalepatil19@gmail.com,
+,Approved by CSM/Product,10,20,[SLA BREACH],[ESCALATION L2],[URGENT ESCALATION L3],,,,tejas.jagdale@assetcues.com,anike.vadar@assetcues.com,,tejas.jagdale@assetcues.com,jagdalepatil19@gmail.com,
+,Changes Completed,5,10,[SLA BREACH],[ESCALATION L2],[URGENT ESCALATION L3],,,,tejas.jagdale@assetcues.com,anike.vadar@assetcues.com,,tejas.jagdale@assetcues.com,jagdalepatil19@gmail.com,
+,Backend Changes Required,5,10,[SLA BREACH],[ESCALATION L2],[URGENT ESCALATION L3],,,,tejas.jagdale@assetcues.com,anike.vadar@assetcues.com,,tejas.jagdale@assetcues.com,jagdalepatil19@gmail.com,

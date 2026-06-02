@@ -1,0 +1,10 @@
+Section,Topic,What it is,When to change,Where to edit
+TAB GUIDE,About this spreadsheet,This spreadsheet controls the Jira SLA Tracker n8n workflow. Config tabs are read every run. Output tab (Sheet1) is written by the workflow.,Open this tab first if you are new.,This README tab
+TAB GUIDE,How updates apply,Edit any config tab and save. Changes apply on the next workflow run (scheduled every 2 minutes). No need to open n8n for config changes.,After any config edit, wait for next run or trigger manually in n8n.,Any config tab
+TAB GUIDE,What needs n8n redeploy,"Email design, alert logic, and code changes require redeploy — not this sheet.",Only when developers change workflow code.,Contact dev team
+SLA_Matrix,SLA rules per status,Defines how long a ticket may stay in each Jira status before SLA breach.,Change timing limits or SLA type for a status.,SLA_Matrix tab — edit the status row
+Final_Statuses,Closed / done statuses,Tickets in these statuses are excluded from Jira fetch — no tracking and no emails.,Add a new Jira status when tickets should stop being monitored.,Final_Statuses tab — add one status per row
+Notification_Config,Runtime settings,"Emails, Jira project, timezone, email theme, revised due date field.",Change default recipients or email appearance.,Notification_Config tab — edit Value column
+Status_Escalation,Per-status escalation,Breach at SLA limit; L2/L3 at custom minutes after breach. TO/CC/BCC per status and tier. Assignee always in TO.,Change L2/L3 timing or recipients for a status.,Status_Escalation tab — edit status row
+Alert_State,Email memory,Auto-filled by workflow. One row per ticket+status+tier (breach/L2/L3). Prevents duplicate emails.,Do not delete rows unless resetting all alerts. Clear only if you accept duplicate emails.,Alert_State tab — usually leave as-is
+Sheet1,Live ticket report,One row per ticket with status flow in minutes and active breach summary. Tracking Status controls monitoring.,Read-only for users. Active = tracked | Closed/Deleted = history kept; no emails.,Sheet1 tab — do not edit manually
